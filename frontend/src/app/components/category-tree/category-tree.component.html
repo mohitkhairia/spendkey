@@ -1,0 +1,14 @@
+<ul>
+  <li *ngFor="let cat of categories">
+    <a (click)="navigateToCategory(cat.id)" style="cursor:pointer; font-weight:bold;">
+      {{ cat.name }}
+    </a>
+    <ul *ngIf="cat.children?.length">
+      <li *ngFor="let child of cat.children">
+        <a (click)="navigateToCategory(child.id)" style="cursor:pointer;">
+           {{ child.name }}
+        </a>
+      </li>
+    </ul>
+  </li>
+</ul>

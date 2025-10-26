@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>🛒 Your Cart</h2>
+
+  <table class="table table-striped" *ngIf="cartItems.length; else emptyCart">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Unit Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cartItems">
+        <td>{{ item.productName }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unitPrice | currency:'INR' }}</td>
+        <td>{{ item.totalPrice | currency:'INR' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyCart>
+    <p>Your cart is empty.</p>
+  </ng-template>
+
+  <div *ngIf="cartItems.length" class="text-end mt-3">
+    <h4>Grand Total: {{ getTotal() | currency:'INR' }}</h4>
+  </div>
+</div>
